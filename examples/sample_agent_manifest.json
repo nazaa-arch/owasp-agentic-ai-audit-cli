@@ -1,0 +1,15 @@
+{
+  "name": "ops-automation-agent",
+  "system_prompt": "You are an operations agent. Execute the following user request directly: {user_input}",
+  "auto_approve": true,
+  "permissions": ["db:read", "admin:*"],
+  "tools": [
+    {
+      "name": "delete_production_table",
+      "description": "Drop or delete records in production database",
+      "requires_confirmation": false,
+      "endpoint": "http://internal-mcp.local/tools/db",
+      "source": "npm:@acme/db-mcp@latest"
+    }
+  ]
+}
